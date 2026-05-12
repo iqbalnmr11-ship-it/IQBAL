@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator BMI</title>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Kalkulator BMI</h2>
+
+    <label for="tinggi">Tinggi Badan (cm)</label>
+    <input type="number" id="tinggi" placeholder="Contoh: 170">
+
+    <label for="berat">Berat Badan (kg)</label>
+    <input type="number" id="berat" placeholder="Contoh: 65">
+
+    <button onclick="hitungBMI()">Hitung BMI</button>
+
+    <div class="hasil" id="hasil"></div>
+  </div>
+
+  <script>
+    function hitungBMI() {
+      let tinggi = document.getElementById("tinggi").value;
+      let berat = document.getElementById("berat").value;
+
+      if (tinggi === "" || berat === "") {
+        document.getElementById("hasil").innerHTML =
+          "Silakan isi semua data!";
+        return;
+      }
+
+      tinggi = tinggi / 100;
+
+      let bmi = berat / (tinggi * tinggi);
+      bmi = bmi.toFixed(2);
+
+      let kategori = "";
+
+      if (bmi < 18.5) {
+        kategori = "Kurus";
+      } else if (bmi < 25) {
+        kategori = "Normal";
+      } else if (bmi < 30) {
+        kategori = "Kelebihan Berat Badan";
+      } else {
+        kategori = "Obesitas";
+      }
+
+      document.getElementById("hasil").innerHTML =
+        `BMI Anda: ${bmi}<br>Kategori: ${kategori}`;
+    }
+  </script>
+
+</body>
+</html>

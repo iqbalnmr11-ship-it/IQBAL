@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator BMI</title>
+</head>
+<body>
+
+    <h1>Kalkulator BMI</h1>
+
+    <label>Berat Badan (kg):</label>
+    <input type="number" id="berat">
+    <br><br>
+
+    <label>Tinggi Badan (cm):</label>
+    <input type="number" id="tinggi">
+    <br><br>
+
+    <button onclick="hitungBMI()">Hitung BMI</button>
+
+    <h2 id="hasil"></h2>
+
+    <img id="gambarBMI" width="200">
+
+    <script>
+        function hitungBMI() {
+            let berat = document.getElementById("berat").value;
+            let tinggi = document.getElementById("tinggi").value;
+
+            tinggi = tinggi / 100;
+
+            let bmi = berat / (tinggi * tinggi);
+
+            let kategori = "";
+            let gambar = "";
+
+            if (bmi < 18.5) {
+                kategori = "kurus";
+                gambar = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_JBkjQvZxxaMmjh3XBItBi0IR3NNkhcAAqQ&s";
+            } 
+            else if (bmi >= 18.5 && bmi < 25) {
+                kategori = "normal";
+                gambar = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5IsgOdBBJlgWfGNn8JZdgdBrZrOIjChIh6w&s";
+            } 
+            else if (bmi >= 25 && bmi < 30) {
+                kategori = "kelebihan berat badan";
+                gambar = "https://asset.kompas.com/crops/sYxW-8WVcMafyNplfoZAuMURF00=/32x0:942x607/1200x800/data/photo/2020/09/13/5f5dfdd3dbabf.jpg";
+            } 
+            else {
+                kategori = "obesitas";
+                gambar = "https://png.pngtree.com/png-clipart/20250118/original/pngtree-obese-people-stand-on-the-scale-and-its-obvious-png-image_20297325.png";
+            }
+
+            document.getElementById("hasil").innerHTML =
+                "BMI Anda: " + bmi.toFixed(2) + " (" + kategori + ")";
+
+            document.getElementById("gambarBMI").src = gambar;
+        }
+    </script>
+
+</body>
+</html>
